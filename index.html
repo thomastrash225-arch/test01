@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMag. Dr. Carmen Erber – Psychotherapie & Klinische Psychologie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sage:        #4a7055;
+  --sage-mid:    #6d9478;
+  --sage-light:  #a8c4ae;
+  --sage-pale:   #eaf1eb;
+  --sage-ultra:  #f4f8f4;
+  --stone:       #f9f7f4;
+  --cream:       #fffef9;
+  --text:        #242824;
+  --muted:       #5e6b60;
+  --faint:       #9aaa9c;
+  --white:       #ffffff;
+  --dark:        #1a2a1d;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--stone);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--sage-pale); }
+::-webkit-scrollbar-thumb { background: var(--sage-light); border-radius: 3px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; height: 68px;
+  background: rgba(249,247,244,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(168,196,174,0.35);
+}
+.nav-brand { display: flex; flex-direction: row; align-items: center; text-decoration: none; gap: 0; }
+.nav-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 500;
+  color: var(--sage); line-height: 1.2;
+}
+.nav-brand-sub {
+  font-size: 0.68rem; font-weight: 300;
+  color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.82rem; font-weight: 400; letter-spacing: 0.05em;
+  color: var(--muted); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sage); }
+.nav-cta {
+  padding: 0.5rem 1.4rem;
+  background: var(--sage); color: var(--white) !important;
+  border-radius: 2px; font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--dark) !important; }
+
+/* HERO */
+#start {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  padding-top: 68px;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8vw 5vw 8vw 8vw;
+  background: var(--cream);
+}
+.eyebrow {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sage-mid); margin-bottom: 1.6rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.eyebrow::before {
+  content: ''; display: block; width: 32px; height: 1.5px;
+  background: var(--sage-light);
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 400; line-height: 1.15;
+  color: var(--text); margin-bottom: 0.8rem;
+}
+.hero-h1 em { font-style: italic; color: var(--sage); }
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 400;
+  color: var(--muted); margin-bottom: 0.3rem;
+}
+.hero-tags {
+  margin: 1.6rem 0 2.4rem;
+  display: flex; flex-direction: column; gap: 0.45rem;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.86rem; color: var(--muted); font-weight: 300;
+}
+.hero-tag::before {
+  content: ''; display: block; width: 4px; height: 4px;
+  background: var(--sage-light); border-radius: 50%; flex-shrink: 0;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 0.8rem 2rem;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+  text-decoration: none; border-radius: 2px; transition: all 0.2s;
+}
+.btn-primary { background: var(--sage); color: var(--white); }
+.btn-primary:hover { background: var(--dark); transform: translateY(-1px); }
+.btn-outline { border: 1.5px solid var(--sage-light); color: var(--sage); }
+.btn-outline:hover { background: var(--sage-pale); }
+
+.hero-right {
+  background: var(--sage-pale);
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.hero-ring {
+  position: absolute; border: 1px solid var(--sage-light); border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.35;
+}
+.hero-photo-box {
+  position: relative; z-index: 2;
+  width: 62%; aspect-ratio: 3/4;
+  background: linear-gradient(170deg, var(--sage-mid), var(--sage));
+  border-radius: 4px 4px 0 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.55); gap: 0.7rem;
+}
+.hero-photo-box p { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero-badge {
+  position: absolute; bottom: 3rem; left: 2rem; z-index: 10;
+  background: var(--white); border-radius: 4px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+  border-left: 3px solid var(--sage);
+}
+.badge-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 500; color: var(--sage); line-height: 1;
+}
+.badge-label {
+  font-size: 0.7rem; color: var(--muted);
+  letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.2rem;
+}
+
+/* SECTIONS */
+section { padding: 7rem 8vw; }
+.inner { max-width: 1140px; margin: 0 auto; }
+
+.s-eye {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sage-mid); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.s-eye::before {
+  content: ''; display: block; width: 32px; height: 1.5px; background: var(--sage-light);
+}
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400; line-height: 1.2;
+  color: var(--text); margin-bottom: 2rem;
+}
+.s-title em { font-style: italic; color: var(--sage); }
+
+/* ÜBER MICH */
+#ueber-mich { background: var(--white); }
+.ueber-grid {
+  display: grid; grid-template-columns: 1fr 1.65fr;
+  gap: 6rem; align-items: start;
+}
+.ueber-photo {
+  aspect-ratio: 3/4; background: var(--sage-pale); border-radius: 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.8rem; color: var(--sage-mid);
+  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  position: sticky; top: 88px;
+}
+.ueber-photo svg { opacity: 0.28; }
+
+.roles-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.5rem; margin: 1.8rem 0 2.5rem;
+}
+.chip {
+  background: var(--sage-ultra); border: 1px solid var(--sage-pale);
+  border-radius: 3px; padding: 0.65rem 1rem;
+  font-size: 0.82rem; color: var(--muted); line-height: 1.4;
+}
+.chip.wide { grid-column: 1 / -1; background: var(--sage-pale); border-color: var(--sage-light); color: var(--sage); font-weight: 600; }
+
+.taet-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 400; color: var(--text); margin-bottom: 1.3rem;
+}
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+.bullet-list li {
+  display: flex; align-items: flex-start; gap: 0.85rem;
+  font-size: 0.93rem; color: var(--muted); line-height: 1.6;
+}
+.bullet-list li::before {
+  content: ''; display: block; width: 6px; height: 6px;
+  background: var(--sage); border-radius: 50%;
+  margin-top: 0.52rem; flex-shrink: 0;
+}
+.award-note {
+  background: linear-gradient(135deg, #fffaed, #fff5d5);
+  border: 1px solid #e0cc88; border-radius: 4px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.86rem; color: #7a6010;
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.award-note svg { flex-shrink: 0; margin-top: 0.1rem; }
+
+/* THERAPIE & ANGEBOT */
+#therapie { background: var(--sage-ultra); }
+.therapie-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.pills-wrap { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.5rem; }
+.pill {
+  padding: 0.45rem 1rem; background: var(--white);
+  border: 1px solid var(--sage-light); border-radius: 100px;
+  font-size: 0.82rem; color: var(--sage);
+  transition: all 0.2s; cursor: default;
+}
+.pill:hover { background: var(--sage); color: var(--white); }
+
+.honorar-card {
+  background: var(--white); border-radius: 4px;
+  padding: 2.5rem; border-top: 3px solid var(--sage);
+}
+.honorar-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 400; color: var(--text); margin-bottom: 1.2rem;
+}
+.honorar-card p {
+  font-size: 0.93rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem;
+}
+.info-note {
+  background: var(--sage-pale); border-left: 3px solid var(--sage-light);
+  border-radius: 0 3px 3px 0; padding: 1rem 1.2rem;
+  font-size: 0.85rem; color: var(--muted); line-height: 1.65;
+}
+
+/* PSYCHOTHERAPIE */
+#psychotherapie { background: var(--white); }
+.psycho-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: start;
+}
+.sp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.35rem; margin-top: 1.5rem;
+}
+.sp-item {
+  font-size: 0.84rem; color: var(--muted);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--sage-pale);
+  display: flex; align-items: center; gap: 0.55rem;
+}
+.sp-item::before {
+  content: ''; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--sage-light); flex-shrink: 0;
+}
+
+.zitat-block {
+  border-left: 3px solid var(--sage);
+  padding: 1.4rem 1.7rem;
+  background: var(--sage-ultra);
+  border-radius: 0 4px 4px 0;
+  margin: 2rem 0;
+}
+.zitat-block p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1.15rem;
+  color: var(--sage); line-height: 1.55;
+}
+.sub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 500;
+  color: var(--text); margin: 1.5rem 0 0.7rem;
+}
+.arrow-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.arrow-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+}
+.arrow-list li::before {
+  content: '→'; color: var(--sage-light); font-size: 0.8rem; margin-top: 0.15rem; flex-shrink: 0;
+}
+
+/* KONTAKT */
+#kontakt { background: var(--dark); color: var(--white); }
+.kontakt-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+#kontakt .s-eye { color: var(--sage-light); }
+#kontakt .s-title { color: var(--white); }
+.k-details { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 0.5rem; }
+.k-item { display: flex; align-items: flex-start; gap: 1rem; }
+.k-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.k-text { font-size: 0.93rem; opacity: 0.82; line-height: 1.55; }
+.k-text strong {
+  display: block; font-size: 0.66rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  opacity: 0.5; margin-bottom: 0.2rem;
+}
+.k-text a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.22); }
+
+.k-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px; padding: 3rem;
+}
+.k-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem; font-weight: 400; margin-bottom: 1rem; opacity: 0.95;
+}
+.k-card p { font-size: 0.94rem; opacity: 0.62; line-height: 1.8; margin-bottom: 2rem; }
+.btn-white {
+  display: inline-block; padding: 0.85rem 2rem;
+  background: var(--white); color: var(--dark);
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+  text-decoration: none; border-radius: 2px; transition: opacity 0.2s;
+}
+.btn-white:hover { opacity: 0.88; }
+
+/* FOOTER */
+footer {
+  background: #0f1a11;
+  padding: 1.8rem 8vw;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.78rem; color: rgba(255,255,255,0.28);
+}
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: rgba(255,255,255,0.55); }
+
+/* FADE IN */
+.fi { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fi.on { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  #start { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 6rem 6vw 4rem; }
+  .ueber-grid, .therapie-grid, .psycho-grid, .kontakt-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .roles-grid, .sp-grid { grid-template-columns: 1fr; }
+  .ueber-photo { aspect-ratio: 16/9; position: static; }
+  section { padding: 5rem 6vw; }
+  .nav-links { display: none; }
+  footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#start" class="nav-brand">
+    <img src="bilder/logo.png" alt="Logo" style="height:54px;width:54px;object-fit:contain;flex-shrink:0;margin-right:0.5rem;">
+    <span>
+      <span class="nav-brand-name">MMag. Dr. Carmen Erber</span>
+      <span class="nav-brand-sub">Psychotherapie · Bad Ischl</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#start">Start</a></li>
+    <li><a href="#ueber-mich">Über mich</a></li>
+    <li><a href="#therapie">Therapie & Angebot</a></li>
+    <li><a href="#psychotherapie">Psychotherapie</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="start">
+  <div class="hero-left">
+    <p class="eyebrow">Psychotherapeutische Praxis · Bad Ischl</p>
+    <h1 class="hero-h1">Ihr Weg zu mehr<br><em>innerer Stärke</em><br>&amp; Wohlbefinden</h1>
+    <p class="hero-name">MMag. Dr. Carmen Erber</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Klinische Psychologin &amp; Gesundheitspsychologin</span>
+      <span class="hero-tag">Psychotherapeutin (Verhaltenstherapie)</span>
+      <span class="hero-tag">DBT-Therapeutin · Psychoonkologin</span>
+      <span class="hero-tag">Referentin am Kepler Universitätsklinikum Linz</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn btn-primary">Termin vereinbaren</a>
+      <a href="#ueber-mich" class="btn btn-outline">Mehr erfahren</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-ring" style="width:70%;aspect-ratio:1"></div>
+    <div class="hero-ring" style="width:48%;aspect-ratio:1"></div>
+    <img src="bilder/carmen_portrait.png" alt="MMag. Dr. Carmen Erber" style="position:relative;z-index:2;width:62%;aspect-ratio:3/4;object-fit:cover;object-position:top center;border-radius:4px 4px 0 0;">
+    <div class="hero-badge">
+      <div class="badge-num">2006</div>
+      <div class="badge-label">In freier Praxis tätig seit</div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber-mich">
+  <div class="inner">
+    <div class="ueber-grid">
+      <div>
+        <img src="bilder/placeholder_ueberMich.jpg" alt="Platzhalter – wird ersetzt" style="aspect-ratio:3/4;width:100%;object-fit:cover;object-position:center top;border-radius:4px;position:sticky;top:88px;">
+      </div>
+      <div class="fi">
+        <p class="s-eye">Über mich</p>
+        <h2 class="s-title">Fachkompetenz &amp;<br><em>persönliche Begleitung</em></h2>
+        <p style="color:var(--muted);font-size:1rem;line-height:1.85;margin-bottom:0.5rem;">
+          Meine Arbeit verbindet wissenschaftlich fundiertes Fachwissen mit echtem menschlichem Interesse an jedem einzelnen Patienten. Absolute Verschwiegenheit, gegenseitiger Respekt und eine vertrauensvolle therapeutische Beziehung bilden die Grundlage jeder erfolgreichen Behandlung.
+        </p>
+        <div class="roles-grid">
+          <div class="chip wide">MMag. Dr. Carmen Erber</div>
+          <div class="chip">Klinische Psychologin &amp; Gesundheitspsychologin</div>
+          <div class="chip">Psychotherapeutin (Verhaltenstherapie)</div>
+          <div class="chip">Pädagogin</div>
+          <div class="chip">DBT-Therapeutin für Borderline-Patienten<br><span style="font-size:0.77rem;opacity:0.7">(nach den Richtlinien der AVM)</span></div>
+          <div class="chip">Elternberaterin vor einvernehmlicher Scheidung</div>
+          <div class="chip">Supervisorin</div>
+          <div class="chip">Psychoonkologin</div>
+          <div class="chip">Psycho-Neuro-Immunologin</div>
+          <div class="chip">Referentin am Kepler Universitätsklinikum Linz, Neuromed Campus</div>
+        </div>
+
+        <p class="taet-title">Meine Tätigkeitsfelder</p>
+        <ul class="bullet-list">
+          <li>Seit 2006 Klinische- und Gesundheitspsychologin und Psychotherapeutin in freier Praxis</li>
+          <li>Referentin und Seminarleiterin am Kepler Universitätsklinikum Linz, Neuromed Campus</li>
+          <li>Klinische- und Gesundheitspsychologin im Gesundheitszentrum Hanuschhof (OÖGKK), Bad Goisern</li>
+          <li>Langjährige Tätigkeit als Klinische- und Gesundheitspsychologin und Psychotherapeutin im AMEOS Klinikum Bad Aussee für Psychosomatik und Psychotherapie – assoziiert an die Medizinische Universität Graz</li>
+          <li>Psychotherapeutische Tätigkeit beim PGA – Verein für prophylaktische Gesundheitsarbeit, Bad Ischl</li>
+          <li>Einzel- und Gruppensupervision</li>
+          <li>Selbsterfahrung für Klinische PsychologInnen und GesundheitspsychologInnen</li>
+          <li>Paartherapie</li>
+          <li>
+            <div class="award-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+              Förderpreis für wissenschaftliches Arbeiten der Dr. Maria Schaumayer Stiftung, Dezember 2009
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THERAPIE & ANGEBOT -->
+<section id="therapie">
+  <div class="inner">
+    <div class="therapie-grid">
+      <div class="fi">
+        <p class="s-eye">Therapie & Angebot</p>
+        <h2 class="s-title">Was ich für<br>Sie <em>anbiete</em></h2>
+        <p style="color:var(--muted);font-size:1rem;line-height:1.85;">
+          Ich biete ein breites Spektrum an psychologischen und psychotherapeutischen Leistungen – individuell abgestimmt auf Ihre Bedürfnisse und Ziele.
+        </p>
+        <div class="pills-wrap">
+          <span class="pill">Psychotherapie</span>
+          <span class="pill">Krisenintervention</span>
+          <span class="pill">Klinisch-psychologische Beratung</span>
+          <span class="pill">Paartherapie</span>
+          <span class="pill">Psychoonkologische Begleitung</span>
+          <span class="pill">Lebensbegleitung</span>
+          <span class="pill">Elternberatung</span>
+          <span class="pill">Gruppensupervision</span>
+          <span class="pill">Einzelsupervision</span>
+          <span class="pill">Selbsterfahrung</span>
+          <span class="pill">Fortbildungen &amp; Seminare</span>
+          <span class="pill">Psycho-Neuro-Immunologische Behandlung</span>
+        </div>
+      </div>
+      <div class="fi">
+        <div class="honorar-card">
+          <h3>Honorar &amp; Terminabsage</h3>
+          <p>Die Bezahlung erfolgt mittels Honorarnote – bar oder per Überweisung. Kostenzuschüsse über die Krankenkassen sind möglich.</p>
+          <div class="info-note">
+            <strong>Bitte beachten:</strong> Sollten Sie einen vereinbarten Termin nicht wahrnehmen können, bitte ich um eine Absage mindestens <strong>24 Stunden im Voraus</strong>. Bei nicht rechtzeitiger Absage wird der Termin in Rechnung gestellt.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PSYCHOTHERAPIE -->
+<section id="psychotherapie">
+  <div class="inner">
+    <div class="psycho-grid">
+      <div class="fi">
+        <p class="s-eye">Psychotherapeutische Schwerpunkte</p>
+        <h2 class="s-title">Womit ich<br><em>helfen kann</em></h2>
+        <div class="sp-grid">
+          <span class="sp-item">Angst</span>
+          <span class="sp-item">Depression</span>
+          <span class="sp-item">Panikattacken</span>
+          <span class="sp-item">Posttraumatische Belastungsstörung</span>
+          <span class="sp-item">Psychosomatische Beschwerden</span>
+          <span class="sp-item">Schlafstörungen</span>
+          <span class="sp-item">Schmerzen</span>
+          <span class="sp-item">Soziale Phobie</span>
+          <span class="sp-item">Burnout</span>
+          <span class="sp-item">Persönlichkeitsstörungen</span>
+          <span class="sp-item">Borderline Persönlichkeitsstörung</span>
+          <span class="sp-item">Stressbewältigung</span>
+          <span class="sp-item">Zwangserkrankungen</span>
+          <span class="sp-item">Elternberatung</span>
+          <span class="sp-item">Psychoonkologie</span>
+          <span class="sp-item">Psycho-Neuro-Immunologie</span>
+          <span class="sp-item">Paartherapie</span>
+        </div>
+      </div>
+      <div class="fi">
+        <p class="s-eye">Methoden & Ziele</p>
+        <h2 class="s-title">Wie ich<br><em>arbeite</em></h2>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.82;">
+          Die Verhaltenstherapie bietet für viele Krankheitsbilder praxisnahe Behandlungsmodelle. Durch den Einsatz unterschiedlicher Methoden ermögliche ich ein breites Behandlungsspektrum – stets mit dem Ziel, Ihr persönliches Wohlbefinden nachhaltig zu verbessern.
+        </p>
+        <div class="zitat-block">
+          <p>„Mein Prinzip ist Hilfe zur Selbsthilfe – damit Sie Ihr Leben Schritt für Schritt wieder selbst in die Hand nehmen."</p>
+        </div>
+
+        <p class="sub-title">Therapieziele</p>
+        <ul class="arrow-list">
+          <li>Verbesserung sozialer Kompetenz</li>
+          <li>Stärkung des Selbstwertgefühls</li>
+          <li>Aktivierung persönlicher Ressourcen &amp; Fähigkeiten</li>
+          <li>Stärkung der Eigenmotivation</li>
+          <li>Erhöhung der Lebensqualität</li>
+          <li>Gewinnen neuer Lebensperspektiven</li>
+        </ul>
+
+        <p class="sub-title">Eingesetzte Methoden</p>
+        <ul class="arrow-list">
+          <li>Gespräche, Rollenspiele &amp; Entspannungsübungen</li>
+          <li>Skillstraining &amp; soziales Kompetenztraining</li>
+          <li>Konflikt- und Kommunikationstraining</li>
+          <li>Genuss- &amp; Angstbewältigungstraining</li>
+          <li>Kognitives Umstrukturieren</li>
+          <li>Stressbewältigungstraining</li>
+          <li>Dialektisch-behaviorale Therapie (DBT) für Borderline-Patienten</li>
+          <li>Kognitive Therapie zur Bewältigung von Depressionen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="inner">
+    <div class="kontakt-grid">
+      <div class="fi">
+        <p class="s-eye">Kontakt</p>
+        <h2 class="s-title">Ich freue mich,<br>von Ihnen zu <em>hören</em></h2>
+        <div class="k-details">
+          <div class="k-item">
+            <div class="k-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="k-text">
+              <strong>Adresse</strong>
+              Kaiser-Franz-Josefstraße 14<br>4820 Bad Ischl
+            </div>
+          </div>
+          <div class="k-item">
+            <div class="k-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="k-text">
+              <strong>Telefon</strong>
+              <a href="tel:+436507265662">(0650) 72 65 662</a>
+            </div>
+          </div>
+          <div class="k-item">
+            <div class="k-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="k-text">
+              <strong>E-Mail</strong>
+              <a href="mailto:office@carmenerber.at">office@carmenerber.at</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="k-card fi">
+        <h3>Bereit für den ersten Schritt?</h3>
+        <p>Rufen Sie mich an oder schreiben Sie mir eine E-Mail – ich melde mich so rasch wie möglich. </p>
+        <a href="mailto:office@carmenerber.at" class="btn-white">E-Mail schreiben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 MMag. Dr. Carmen Erber · Psychotherapeutische Praxis · Bad Ischl</span>
+  <span><a href="mailto:office@carmenerber.at">office@carmenerber.at</a></span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
